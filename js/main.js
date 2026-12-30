@@ -138,7 +138,7 @@
       if (past.length) {
         track.innerHTML = past.map((ev) => {
           const p = (ev.photos || [])[0];
-          const photo = p ? `<img src="${esc(encodeURI(p.thumb || p.src))}" alt="" loading="lazy">`
+          const photo = p ? `<img src="${esc(encodeURI(p.thumb || p.src))}" alt="${esc(ev.title)}" loading="lazy">`
             : `<span aria-hidden="true">&#9978;</span>`;
           return `<a class="roll-card" href="${esc(eventHref(ev))}" data-cat="${catSlug(ev.category)}">` +
             `<div class="roll-photo">${photo}</div><div class="roll-text">` +
@@ -331,7 +331,7 @@
     const many = photos.length > 1;
     const slides = photos.map((p, i) => {
       const src = esc(encodeURI(p.thumb || p.src));
-      return `<img ${i ? "data-src" : "src"}="${src}" alt=""${i ? "" : ' class="active"'}>`; // the rest load when needed
+      return `<img ${i ? "data-src" : "src"}="${src}" alt="${esc(ev.title)}, photo ${i + 1} of ${photos.length}"${i ? "" : ' class="active"'}>`; // the rest load when needed
     }).join("");
     const show = photos.length ? `
         <div class="past-photos" data-index="0">
